@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Fórmula del Prompt Fotorrealista</title>
+<style>
+  :root{
+    --bg:#000; --panel:#0a0a0a; --panel-2:#111;
+    --border:rgba(255,255,255,0.08);
+    --text:#fff; --muted:rgba(255,255,255,0.55); --dim:rgba(255,255,255,0.35);
+    --accent:#4ade80;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:820px;margin:0 auto;padding:80px 32px 120px}
+  /* hero */
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:24px}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+  h1{font-size:44px;font-weight:600;letter-spacing:-1px;line-height:1.1;margin-bottom:16px}
+  .sub{color:var(--muted);font-size:17px;max-width:600px;margin-bottom:8px}
+  /* sections */
+  section{margin-top:88px}
+  .step{color:var(--accent);font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+  h2{font-size:28px;font-weight:600;letter-spacing:-0.5px;margin-bottom:14px}
+  p{color:var(--muted);font-size:15.5px;margin-bottom:14px}
+  p b, li b{color:var(--text)}
+  /* blocks anatomy */
+  .blocks{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+  .block{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px 20px;display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start}
+  .bnum{width:34px;height:34px;border-radius:10px;background:var(--panel-2);border:1px solid var(--border);color:var(--accent);font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+  .bname{font-weight:600;font-size:15px;margin-bottom:2px}
+  .bwhat{color:var(--muted);font-size:14px;margin-bottom:8px}
+  .bstart{font-family:'SF Mono',ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--accent);background:rgba(74,222,128,0.07);border:1px solid rgba(74,222,128,0.18);border-radius:8px;padding:6px 10px;display:inline-block}
+  .bex{color:var(--dim);font-size:13px;font-style:italic;margin-top:8px}
+  /* rules */
+  .callout{background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:12px;padding:16px 20px;margin:12px 0}
+  .callout .ct{font-weight:600;font-size:14.5px;margin-bottom:4px}
+  .callout p{font-size:14px;margin:0}
+  /* code blocks */
+  .code{background:var(--panel);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin:20px 0}
+  .codehead{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid var(--border);background:var(--panel-2)}
+  .codelabel{font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--dim)}
+  .copybtn{background:transparent;border:1px solid rgba(255,255,255,0.25);color:var(--text);font-size:12px;font-weight:600;padding:5px 14px;border-radius:999px;cursor:pointer;transition:all .2s}
+  .copybtn:hover{background:#fff;color:#000}
+  .copybtn.copied{background:var(--accent);border-color:var(--accent);color:#000}
+  .codebody{padding:18px 20px;font-family:'SF Mono',ui-monospace,Menlo,monospace;font-size:13px;line-height:1.75;color:rgba(255,255,255,0.85);white-space:pre-wrap;word-break:break-word}
+  .slot{color:var(--accent)}
+  /* table */
+  .tablewrap{background:var(--panel);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-top:16px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{text-align:left;padding:12px 16px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--border)}
+  td{padding:12px 16px;border-bottom:1px solid var(--border);color:var(--muted);vertical-align:top}
+  td:first-child{color:var(--text);font-weight:600;white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  /* checklist */
+  .check{display:flex;gap:12px;align-items:start;padding:10px 0;border-bottom:1px solid var(--border);color:var(--muted);font-size:14.5px}
+  .check:last-child{border-bottom:none}
+  .check span:first-child{color:var(--accent);font-weight:700}
+  .foot{margin-top:100px;padding-top:24px;border-top:1px solid var(--border);color:var(--dim);font-size:12px;text-align:center}
+  @media(max-width:640px){
+    .wrap{padding:48px 20px 80px}
+    h1{font-size:32px}
+    h2{font-size:23px}
+    .block{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow"><span class="dot"></span>RUSSÉ · PROMPTING</div>
+  <h1>La Fórmula del<br>Prompt Fotorrealista</h1>
+  <p class="sub">La estructura exacta de 10 bloques para escribir prompts de fotos hiperrealistas estilo "foto casual de smartphone" — la misma fórmula, cualquier escena.</p>
+
+  <!-- STEP 01 -->
+  <section>
+    <div class="step">Step 01</div>
+    <h2>El secreto: no pidas la foto, descríbela como si ya existiera</h2>
+    <p>El error de principiante es escribir deseos: <i>"quiero una foto bonita de una chica en la playa"</i>. Esta fórmula hace lo contrario: escribes como un <b>analista forense describiendo una foto que ya existe</b>. Por eso los prompts dicen cosas como <i>"likely taken with a smartphone"</i> o <i>"suggesting the use of a wide-aperture front camera"</i> — estás analizando, no pidiendo.</p>
+    <p>Y el segundo secreto: el realismo no sale de pedir "ultra realistic 8K". Sale de describir los <b>defectos de una foto real</b>: flash duro de celular, digital sharpening, piel con smoothing ligero, fondo desenfocado. Una foto perfecta de estudio grita IA; una foto "de celular" con sus imperfecciones se siente real.</p>
+  </section>
+
+  <!-- STEP 02 -->
+  <section>
+    <div class="step">Step 02</div>
+    <h2>La anatomía: 10 bloques, siempre en este orden</h2>
+    <p>Todo prompt es <b>un solo párrafo corrido</b> (sin listas, sin títulos) que recorre estos 10 bloques en orden, más una línea final de HEX. Un bloque = una oración.</p>
+
+    <div class="blocks">
+      <div class="block"><div class="bnum">1</div><div>
+        <div class="bname">La toma</div>
+        <div class="bwhat">Tipo de foto + ángulo de cámara. El ángulo es OBLIGATORIO (low-angle, high-angle o eye-level).</div>
+        <span class="bstart">A [candid/posed], [low-angle/high-angle/eye-level] [close-up/medium shot/selfie] captures...</span>
+      </div></div>
+      <div class="block"><div class="bnum">2</div><div>
+        <div class="bname">El sujeto</div>
+        <div class="bwhat">Edad + etnia (o "ambiguous ethnicity") + tono de piel + el ancla de calidad: "model-like features".</div>
+        <span class="bstart">...a [edad] [género] with [tono de piel] and [adjetivo], model-like features.</span>
+        <div class="bex">Ej: "a young adult woman with tan skin and glossy, model-like facial features"</div>
+      </div></div>
+      <div class="block"><div class="bnum">3</div><div>
+        <div class="bname">Pelo y rostro</div>
+        <div class="bwhat">Pelo (color + corte + estilo) y 2–3 detalles faciales. Si aplica: acabado del maquillaje.</div>
+        <span class="bstart">He/She has [pelo], [detalle facial], and [detalle facial/maquillaje].</span>
+        <div class="bex">Ej: "well-defined wolf-cut eyebrows, winged eyeliner, and naturally pink lips accentuated with glossy makeup"</div>
+      </div></div>
+      <div class="block"><div class="bnum">4</div><div>
+        <div class="bname">Pose y encuadre</div>
+        <div class="bwhat">Qué hace, hacia dónde mira y qué partes del cuerpo entran en el cuadro.</div>
+        <span class="bstart">He/She [pose + mirada], showcasing [qué se ve en cuadro].</span>
+        <div class="bex">Ej: "resting her cheek against her left hand and her elbow on a quilt"</div>
+      </div></div>
+      <div class="block"><div class="bnum">5</div><div>
+        <div class="bname">Outfit y joyería</div>
+        <div class="bwhat">Ropa + accesorios con MATERIAL y TEXTURA, idealmente interactuando con la luz. Las listas siempre planas: "including X, Y, and Z".</div>
+        <span class="bstart">He/She wears [prenda] and accessorizes with [joyería], creating a [textura] that catches the [luz].</span>
+        <div class="bex">Ej: "a thin, metallic chain necklace with a cross pendant, creating a glossy texture that catches the ambient ceiling lighting"</div>
+      </div></div>
+      <div class="block"><div class="bnum">6</div><div>
+        <div class="bname">El fondo</div>
+        <div class="bwhat">2–3 elementos CONCRETOS (no "a nice room"). Solo lo que se vería en cuadro.</div>
+        <span class="bstart">The background consists of [elemento 1], [elemento 2], and [elemento 3].</span>
+        <div class="bex">Ej: "soft off-white walls, a purple curtain partially covering a window to the right, and a slightly rumpled white comforter"</div>
+      </div></div>
+      <div class="block"><div class="bnum">7</div><div>
+        <div class="bname">La luz</div>
+        <div class="bwhat">Fuente + dureza + cómo caen las sombras + qué rasgo resalta. Aquí SÍ puedes usar "likely from...".</div>
+        <span class="bstart">The lighting is [calidad], likely from [fuente], creating [highlights] and [sombras] that accentuate [rasgo].</span>
+        <div class="bex">Ej: "harsh, likely from a smartphone flash, creating sharp specular highlights and pronounced shadows"</div>
+      </div></div>
+      <div class="block"><div class="bnum">8</div><div>
+        <div class="bname">La paleta</div>
+        <div class="bwhat">Temperatura dominante + colores amarrados a elementos de la escena + UN acento de temperatura opuesta (regla de oro #6).</div>
+        <span class="bstart">The color palette is [dominante], with [acento opuesto] from [elemento].</span>
+        <div class="bex">Ej: "neutral, with warm beige highlights from indoor lighting and subtle, cool blue tones from the window panels"</div>
+      </div></div>
+      <div class="block"><div class="bnum">9</div><div>
+        <div class="bname">La cámara (forense)</div>
+        <div class="bwhat">Smartphone + nitidez + procesado digital + profundidad de campo + grano. Escrito como si analizaras la foto: "likely taken with", "suggesting the use of".</div>
+        <span class="bstart">Captured on a modern smartphone with [procesado] and a shallow depth of field, the image is [nitidez] with [minimal/no] grain or noise.</span>
+      </div></div>
+      <div class="block"><div class="bnum">10</div><div>
+        <div class="bname">El mood</div>
+        <div class="bwhat">Cierre con 2–3 adjetivos de atmósfera. Es SIEMPRE la última oración. Solo hay dos formas permitidas.</div>
+        <span class="bstart">The mood is [adj] and [adj].&nbsp;&nbsp;·&nbsp;&nbsp;...creating a [adj], [adj], and slightly [adj] atmosphere.</span>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- STEP 03 -->
+  <section>
+    <div class="step">Step 03</div>
+    <h2>Las 7 reglas de oro</h2>
+    <p>La estructura es fácil de copiar — el ESTILO es lo que se pierde. Estas reglas son la diferencia entre un prompt que parece del profe y uno que parece de ChatGPT:</p>
+
+    <div class="callout"><div class="ct">1 · Presupuesto duro: 150–200 palabras</div><p>Una oración por bloque (máximo dos solo en pose o luz). Si te pasas de 200, estás decorando, no describiendo. La sequedad ES el estilo.</p></div>
+    <div class="callout"><div class="ct">2 · El ángulo de cámara nunca se omite</div><p>Toda toma abre con ángulo vertical: low-angle, high-angle o eye-level. "A candid selfie" está incompleto; "A candid, high-angle selfie" está correcto.</p></div>
+    <div class="callout"><div class="ct">3 · Voz de analista, no de publicista</div><p>Prohibido: guiones largos (—), listas poéticas, verbos de anuncio ("glistening", "sun-drenched", "throws glints"). Las joyas se enumeran plano: "including a ring, a necklace, and small hoop earrings". Conectores permitidos: with, including, creating, accentuating.</p></div>
+    <div class="callout"><div class="ct">4 · Los hedges van solo en 3 bloques</div><p>"Likely", "suggesting", "indicated by" solo aparecen en LUZ, FONDO (si infieres algo fuera de cuadro) y CÁMARA. Todo lo demás se afirma directo, como visto. Y nunca describas con seguridad algo que no estaría en el cuadro.</p></div>
+    <div class="callout"><div class="ct">5 · Nunca copies los ejemplos literal</div><p>Los ejemplos de esta guía son para entender el patrón. Si tu prompt contiene una frase idéntica a un ejemplo, lo hiciste mal — rellena los huecos con TU escena.</p></div>
+    <div class="callout"><div class="ct">6 · La paleta siempre lleva contrapunto</div><p>Temperatura dominante + UN acento opuesto: escena cálida → una nota fría (ventana azul, lockers grises); escena fría → una nota cálida. Una paleta 100% cálida o 100% fría se ve plana y artificial.</p></div>
+    <div class="callout"><div class="ct">7 · El realismo sale de los defectos</div><p>Flash duro, digital sharpening, smoothing ligero en piel, fondo en bokeh, "no grain". Nunca escribas "8K", "ultra realistic", "masterpiece" — eso produce plástico.</p></div>
+  </section>
+
+  <!-- STEP 04 -->
+  <section>
+    <div class="step">Step 04</div>
+    <h2>Los HEX VALUES: la paleta bloqueada</h2>
+    <p>La línea final del prompt fija el color grading con 13–14 colores hexadecimales, <b>siempre en este orden</b>:</p>
+    <div class="tablewrap">
+      <table>
+        <tr><th>Posición</th><th>Qué va</th></tr>
+        <tr><td>1–5</td><td>Rampa de piel de claro a oscuro (highlight de piel → sombra de piel), 4–5 tonos</td></tr>
+        <tr><td>6–8</td><td>Colores de la ropa y del metal de la joyería</td></tr>
+        <tr><td>9–11</td><td>2–3 tonos del fondo (pared, cortina, mueble, cielo)</td></tr>
+        <tr><td>12</td><td>Un casi-negro (la sombra más profunda de la imagen)</td></tr>
+        <tr><td>13–14</td><td>Un casi-blanco/crema (el highlight más brillante)</td></tr>
+      </table>
+    </div>
+    <p style="margin-top:14px">¿De dónde los sacas? Dos caminos: <b>(a)</b> si tienes foto de referencia, pásala por un extractor de paleta (coolors.co → Image Picker) y acomoda los colores en el orden de arriba; <b>(b)</b> si no tienes referencia, pídele a ChatGPT: <i>"generate 13 hex values for this scene: [tu escena], ordered: 5-step skin ramp light to dark, wardrobe colors, metal, background tones, one near-black, one near-cream"</i>.</p>
+  </section>
+
+  <!-- STEP 05 -->
+  <section>
+    <div class="step">Step 05</div>
+    <h2>La plantilla rellenable</h2>
+    <p>Copia esto, reemplaza cada <span style="color:var(--accent)">[hueco]</span> con tu escena, borra lo que no aplique. Si al terminar tiene más de 200 palabras, recorta adjetivos hasta que quepa.</p>
+
+    <div class="code">
+      <div class="codehead"><span class="codelabel">Plantilla · copiar y rellenar</span><button class="copybtn" onclick="copyCode(this)">Copy</button></div>
+      <div class="codebody">A [candid / posed], [low-angle / high-angle / eye-level] [close-up / medium shot / selfie] captures a [edad: young adult / early twenties] [hombre / mujer] of [etnia / ambiguous ethnicity] with [tono de piel] and [adjetivo], model-like features. [He/She] has [color + corte + estilo de pelo], [detalle facial 1], and [detalle facial 2 / acabado de maquillaje]. [He/She] is [pose: qué hace + dónde está], [hacia dónde mira], showcasing [qué partes/detalles entran en cuadro]. [He/She] wears [prenda con material] and accessorizes with [joyería / accesorios], creating a [textura] that catches the [fuente de luz]. The background consists of [elemento concreto 1], [elemento concreto 2], and [elemento concreto 3]. The lighting is [suave / dura / cálida], likely from [fuente: smartphone flash / overhead LEDs / golden-hour sunlight / window light], creating [tipo de highlights] and [tipo de sombras] that accentuate [rasgo del sujeto]. The color palette is [temperatura dominante + colores principales], with [acento de temperatura OPUESTA] from [elemento de la escena]. Captured on a modern smartphone with [significant digital sharpening / slight digital smoothing on the skin] and a shallow depth of field, the image is [crisp and detailed / moderately sharp] with [no / minimal] grain or noise. The mood is [adjetivo], [adjetivo], and slightly [adjetivo].
+HEX VALUES: ["[piel clara]", "[piel]", "[piel media]", "[piel oscura]", "[sombra de piel]", "[ropa]", "[ropa 2]", "[metal joyería]", "[fondo 1]", "[fondo 2]", "[fondo 3]", "[casi negro]", "[casi blanco]"]</div>
+    </div>
+  </section>
+
+  <!-- STEP 06 -->
+  <section>
+    <div class="step">Step 06</div>
+    <h2>Ejemplos resueltos con la plantilla</h2>
+    <p>Dos escenas nuevas escritas 100% con la plantilla y las 7 reglas. Fíjate: ~180 palabras, una oración por bloque, ángulo declarado, paleta con contrapunto, cero verbos de anuncio.</p>
+
+    <div class="code">
+      <div class="codehead"><span class="codelabel">Ejemplo 1 · Hombre · gym mirror selfie</span><button class="copybtn" onclick="copyCode(this)">Copy</button></div>
+      <div class="codebody">A candid, low-angle close-up captures a shirtless young adult man of mixed heritage with a medium skin tone and sharp, model-like features, framed in a gym locker room mirror. He has short dark hair under a backwards black cap, a defined jawline, and thick, well-groomed eyebrows. He stands angled toward the mirror with his phone held at chest height, his gaze on the screen, showcasing his shoulders and upper torso. He wears charcoal athletic shorts and a thin silver chain necklace, creating a glossy texture that catches the overhead lighting. The background consists of a row of slate-gray metal lockers and a light wooden bench, indicated by their reflection in the mirror. The lighting is moderately harsh, likely from recessed LED panels, creating crisp specular highlights on his skin and pronounced shadows beneath his jaw. The color palette is dominated by warm earthy skin tones, with cool gray accents from the lockers. Captured on a modern smartphone with significant digital sharpening and a shallow depth of field, the image is crisp and detailed with no visible grain. The mood is confident, energetic, and slightly gritty.
+HEX VALUES: ["#F2D5B8", "#E0B48F", "#C68E63", "#9C6842", "#6E4526", "#1E1F23", "#3A3D42", "#C9CDD2", "#4F5A63", "#A97B4F", "#D8D9D4", "#0D0D0F", "#F7F1E6"]</div>
+    </div>
+
+    <div class="code">
+      <div class="codehead"><span class="codelabel">Ejemplo 2 · Mujer · café golden hour</span><button class="copybtn" onclick="copyCode(this)">Copy</button></div>
+      <div class="codebody">A candid, eye-level medium shot captures a young adult Caucasian woman with a sun-kissed tan and soft, model-like features seated at an outdoor cafe table during golden hour. She has long honey-brown hair in loose waves, softly feathered brows, and naturally rosy lips accentuated with dewy makeup. She lifts a glass of iced coffee toward her lips with one hand, her gaze drifting to the right of the frame, showcasing her face, collarbones, and hands. She wears a loose off-white linen top and accessorizes with layered gold necklaces, including a fine chain and a small coin pendant, creating a polished texture that catches the low sunlight. The background consists of a blurred cobblestone street, a terracotta storefront, and a sage-green cafe awning. The lighting is warm, low-angle golden-hour sunlight from the left, creating a bright rim light along her hair and long, soft-edged shadows across the table. The color palette is predominantly warm, with golden ambers and honeyed skin tones and a cool sage accent from the awning. Captured on a modern smartphone with noticeable digital sharpening and a shallow depth of field, the image is crisp and detailed with no grain or noise. The mood is relaxed and effortlessly confident.
+HEX VALUES: ["#F7E3CE", "#E8C4A0", "#C99873", "#A66E4B", "#6B4A2F", "#F2EBDD", "#D9C7A8", "#D4A437", "#C87941", "#8A9B6E", "#E2D8C8", "#2B1F17", "#FBF3E4"]</div>
+    </div>
+  </section>
+
+  <!-- STEP 07 -->
+  <section>
+    <div class="step">Step 07</div>
+    <h2>Checklist antes de generar</h2>
+    <p>Repasa tu prompt contra esta lista. Si fallas una, corrige antes de gastar créditos:</p>
+    <div class="tablewrap" style="padding:8px 20px">
+      <div class="check"><span>✓</span><span>¿Es UN párrafo corrido de 150–200 palabras, sin listas ni títulos?</span></div>
+      <div class="check"><span>✓</span><span>¿Abre con tipo de toma + ángulo (low/high/eye-level)?</span></div>
+      <div class="check"><span>✓</span><span>¿Están los 10 bloques en orden: toma → sujeto → pelo/rostro → pose → outfit → fondo → luz → paleta → cámara → mood?</span></div>
+      <div class="check"><span>✓</span><span>¿El fondo tiene 2–3 elementos concretos (no "a nice room")?</span></div>
+      <div class="check"><span>✓</span><span>¿La luz dice fuente + sombras + qué rasgo resalta?</span></div>
+      <div class="check"><span>✓</span><span>¿La paleta tiene temperatura dominante + UN acento opuesto?</span></div>
+      <div class="check"><span>✓</span><span>¿El bloque de cámara suena forense ("likely taken with", "suggesting")?</span></div>
+      <div class="check"><span>✓</span><span>¿Cero em-dashes, cero "8K/ultra realistic", cero verbos de anuncio?</span></div>
+      <div class="check"><span>✓</span><span>¿Cierra con "The mood is..." y nada después (excepto los HEX)?</span></div>
+      <div class="check"><span>✓</span><span>¿13–14 HEX en orden: rampa de piel → ropa/metal → fondo → casi-negro → casi-blanco?</span></div>
+    </div>
+  </section>
+
+  <div class="foot">RUSSÉ · La Fórmula del Prompt Fotorrealista · 10 bloques + 7 reglas + HEX</div>
+</div>
+
+<script>
+function copyCode(btn){
+  const body = btn.closest('.code').querySelector('.codebody');
+  navigator.clipboard.writeText(body.innerText).then(()=>{
+    const old = btn.textContent;
+    btn.textContent = 'Copied';
+    btn.classList.add('copied');
+    setTimeout(()=>{ btn.textContent = old; btn.classList.remove('copied'); }, 1600);
+  });
+}
+</script>
+</body>
+</html>
